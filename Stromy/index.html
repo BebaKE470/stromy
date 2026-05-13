@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ihličnaté a listnaté stromy</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e7f4df, #fff8e6);
+      color: #243528;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2f6b3f, #163f28);
+      color: white;
+      padding: 36px 18px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 42px;
+    }
+
+    header p {
+      max-width: 780px;
+      margin: 12px auto 0;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px;
+      background: rgba(255,255,255,0.9);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: #2f6b3f;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #1f4f2f;
+      transform: translateY(-2px);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    section {
+      background: rgba(255,255,255,0.94);
+      border-radius: 24px;
+      padding: 24px;
+      margin: 22px 0;
+      box-shadow: 0 10px 24px rgba(35, 55, 35, 0.16);
+    }
+
+    h2 {
+      color: #2f6b3f;
+      margin-top: 0;
+      font-size: 28px;
+    }
+
+    .lead {
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #fffaf0;
+      border: 2px solid #e4d8b8;
+      border-radius: 20px;
+      padding: 18px;
+      min-height: 160px;
+    }
+
+    .bigicon {
+      font-size: 44px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    th, td {
+      padding: 14px;
+      border: 1px solid #d8e6d2;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #2f6b3f;
+      color: white;
+    }
+
+    tr:nth-child(even) td {
+      background: #f3f9ef;
+    }
+
+    .tree-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    #treeInfo, #factBox, #resultBox {
+      background: #edf7e8;
+      border-left: 8px solid #2f6b3f;
+      border-radius: 16px;
+      padding: 18px;
+      min-height: 100px;
+      line-height: 1.5;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #fff2b8;
+      color: #5a4a00;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .tree-photo {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      border-radius: 18px;
+      margin: 12px 0 14px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.16);
+      border: 4px solid white;
+    }
+
+    .activity {
+      background: #f0f7ff;
+      border-left: 8px solid #4a90c2;
+      border-radius: 16px;
+      padding: 16px;
+      line-height: 1.55;
+    }
+
+    .quiz-question {
+      background: #f8fbf4;
+      border: 1px solid #d8e6d2;
+      border-radius: 18px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+
+    .quiz-question p {
+      font-weight: bold;
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      padding: 8px 10px;
+      margin: 6px 0;
+      background: white;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 1px solid #e2e2e2;
+    }
+
+    .feedback {
+      margin-top: 8px;
+      font-weight: bold;
+    }
+
+    .ok { color: #216d35; }
+    .bad { color: #a33; }
+
+    .mini-game {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .sort-card {
+      background: white;
+      border: 2px dashed #b6d7a8;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    select {
+      width: 100%;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid #bbb;
+      margin-top: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 16px;
+      color: #37513a;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌲 Ihličnaté a listnaté stromy 🌳</h1>
+    <p>Interaktívna aplikácia pre 1. ročník SŠ: spoznaj rozdiely, zaujímavosti, význam stromov a otestuj sa v kvíze.</p>
+  </header>
+
+  <nav>
+    <button onclick="scrollToPart('uvod')">Úvod</button>
+    <button onclick="scrollToPart('porovnanie')">Porovnanie</button>
+    <button onclick="scrollToPart('stromy')">Karty stromov</button>
+    <button onclick="scrollToPart('zaujimavosti')">Zaujímavosti</button>
+    <button onclick="scrollToPart('triedenie')">Triedenie</button>
+    <button onclick="scrollToPart('kviz')">Kvíz</button>
+  </nav>
+
+  <main>
+    <section id="uvod">
+      <h2>1. Prečo sa učiť o stromoch?</h2>
+      <p class="lead">Stromy vyrábajú kyslík, zachytávajú prach, ochladzujú prostredie, zadržiavajú vodu a poskytujú domov mnohým živočíchom. Podľa listov ich môžeme rozdeliť na <strong>listnaté</strong> a <strong>ihličnaté</strong>.</p>
+
+      <div class="grid">
+        <div class="card">
+          <span class="bigicon">🍃</span>
+          <h3>Listnaté stromy</h3>
+          <p>Majú široké listy. Mnohé na jeseň menia farbu a pred zimou listy zhadzujú.</p>
+        </div>
+        <div class="card">
+          <span class="bigicon">🌲</span>
+          <h3>Ihličnaté stromy</h3>
+          <p>Majú ihlice alebo šupinovité listy. Väčšina zostáva zelená aj počas zimy.</p>
+        </div>
+        <div class="card">
+          <span class="bigicon">🐿️</span>
+          <h3>Les ako spoločenstvo</h3>
+          <p>Strom je domovom pre huby, machy, hmyz, vtáky aj cicavce.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="porovnanie">
+      <h2>2. Porovnanie</h2>
+      <table>
+        <tr>
+          <th>Vlastnosť</th>
+          <th>Listnaté stromy 🍃</th>
+          <th>Ihličnaté stromy 🌲</th>
+        </tr>
+        <tr>
+          <td>Tvar listov</td>
+          <td>Široké, ploché listy.</td>
+          <td>Úzke ihlice alebo šupiny.</td>
+        </tr>
+        <tr>
+          <td>Zima</td>
+          <td>Väčšinou zhadzujú listy.</td>
+          <td>Väčšinou zostávajú zelené.</td>
+        </tr>
+        <tr>
+          <td>Rozmnožovanie</td>
+          <td>Často majú kvety a plody.</td>
+          <td>Tvoria šišky so semenami.</td>
+        </tr>
+        <tr>
+          <td>Príklady</td>
+          <td>Dub, buk, breza, lipa.</td>
+          <td>Smrek, borovica, jedľa, smrekovec.</td>
+        </tr>
+        <tr>
+          <td>Výnimka</td>
+          <td>Nie všetky listnaté stromy vyzerajú rovnako.</td>
+          <td>Smrekovec je ihličnatý strom, ktorý na jeseň zhadzuje ihlice.</td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="stromy">
+      <h2>3. Klikni na strom a zisti viac</h2>
+      <div class="tree-buttons">
+        <button onclick="showTree('dub')">Dub</button>
+        <button onclick="showTree('buk')">Buk</button>
+        <button onclick="showTree('breza')">Breza</button>
+        <button onclick="showTree('lipa')">Lipa</button>
+        <button onclick="showTree('smrek')">Smrek</button>
+        <button onclick="showTree('borovica')">Borovica</button>
+        <button onclick="showTree('jedla')">Jedľa</button>
+        <button onclick="showTree('smrekovec')">Smrekovec</button>
+      </div>
+      <div id="treeInfo">
+        <span class="badge">Tip</span>
+        <p>Vyber si strom z ponuky. Zobrazí sa obrázok, poznávacie znaky a zaujímavosť.</p>
+      </div>
+    </section>
+
+    <section id="zaujimavosti">
+      <h2>4. Náhodná zaujímavosť</h2>
+      <button onclick="randomFact()">Ukáž zaujímavosť</button>
+      <div id="factBox" style="margin-top: 14px;">🌿 Tu sa zobrazí zaujímavosť.</div>
+    </section>
+
+    <section id="triedenie">
+      <h2>5. Miniaktivita: roztrieď stromy</h2>
+      <p class="lead">Pri každom strome vyber, či je listnatý alebo ihličnatý.</p>
+      <div class="mini-game" id="sortGame"></div>
+      <button onclick="checkSorting()" style="margin-top:16px;">Skontrolovať triedenie</button>
+      <div id="sortResult" class="feedback"></div>
+    </section>
+
+    <section>
+      <h2>6. Diskusná úloha</h2>
+      <div class="activity">
+        <strong>Otázka:</strong> Predstavte si, že mesto chce vyrúbať časť stromov pri škole, aby vzniklo viac parkovacích miest. Pripravte argumenty za ochranu stromov aj za možné kompromisné riešenie.
+      </div>
+    </section>
+
+    <section id="kviz">
+      <h2>7. Kvíz</h2>
+      <form id="quizForm"></form>
+      <button type="button" onclick="checkQuiz()">Vyhodnotiť kvíz</button>
+      <button type="button" onclick="resetQuiz()" style="background:#8b5e34;">Resetovať</button>
+      <div id="resultBox" style="margin-top: 14px;">Po vyplnení kvízu sa tu zobrazí výsledok.</div>
+    </section>
+  </main>
+
+  <footer>
+    Vytvorené ako jednoduchá HTML aplikácia na hodinu biológie / ekológie 🌱
+  </footer>
+
+  <script>
+    const trees = {
+      dub: {
+        name: "Dub",
+        type: "listnatý strom",
+        icon: "🌳",
+        image: "obrazky/dub.png",
+        text: "Dub spoznáš podľa laločnatých listov a plodov, ktoré sa volajú žalude. Je symbolom sily a dlhovekosti.",
+        fact: "Niektoré duby sa môžu dožiť niekoľko stoviek rokov."
+      },
+      buk: {
+        name: "Buk",
+        type: "listnatý strom",
+        icon: "🍂",
+        image: "obrazky/buk.png",
+        text: "Buk má hladkú sivú kôru a jednoduché vajcovité listy. Je typický pre naše lesy.",
+        fact: "Plody buka sa volajú bukvice."
+      },
+      breza: {
+        name: "Breza",
+        type: "listnatý strom",
+        icon: "🤍",
+        image: "obrazky/breza.png",
+        text: "Breza je ľahko rozpoznateľná podľa bielej kôry s tmavými pruhmi.",
+        fact: "Breza často rastie na svetlých miestach a má jemné previsnuté konáriky."
+      },
+      lipa: {
+        name: "Lipa",
+        type: "listnatý strom",
+        icon: "🌼",
+        image: "obrazky/lipa.png",
+        text: "Lipa má srdcovité listy a voňavé kvety. Je významná pre včely.",
+        fact: "Lipový čaj sa tradične používa pri nachladnutí."
+      },
+      smrek: {
+        name: "Smrek",
+        type: "ihličnatý strom",
+        icon: "🌲",
+        image: "obrazky/smrek.png",
+        text: "Smrek má krátke pichľavé ihlice a previsnuté šišky.",
+        fact: "Smrek má plytší koreňový systém, preto ho môže silný vietor ľahšie vyvrátiť."
+      },
+      borovica: {
+        name: "Borovica",
+        type: "ihličnatý strom",
+        icon: "🌲",
+        image: "obrazky/borovica.png",
+        text: "Borovica má dlhšie ihlice, často vo zväzkoch po dvoch. Znesie aj suchšie pôdy.",
+        fact: "Borovica má typickú živicovú vôňu."
+      },
+      jedla: {
+        name: "Jedľa",
+        type: "ihličnatý strom",
+        icon: "🌲",
+        image: "obrazky/jedla.png",
+        text: "Jedľa má mäkšie, ploché ihlice. Jej šišky stoja smerom nahor.",
+        fact: "Šišky jedle sa po dozretí rozpadávajú priamo na strome."
+      },
+      smrekovec: {
+        name: "Smrekovec",
+        type: "ihličnatý strom, ktorý zhadzuje ihlice",
+        icon: "🍁",
+        image: "obrazky/smrekovec.png",
+        text: "Smrekovec je výnimka medzi ihličnanmi. Na jeseň jeho ihlice zožltnú a opadnú.",
+        fact: "V zime môže vyzerať ako suchý strom, ale na jar opäť vypučí."
+      }
+    };
+
+    const facts = [
+      "🌳 Stromy ochladzujú svoje okolie tieňom a odparovaním vody.",
+      "🍂 Jesenné farby vznikajú, keď sa v listoch rozkladá zelené farbivo chlorofyl.",
+      "🌲 Ihlice majú menšiu plochu ako listy, preto ihličnany strácajú menej vody.",
+      "🐦 Staré stromy s dutinami sú dôležité pre vtáky, netopiere a hmyz.",
+      "🍄 Korene stromov často spolupracujú s hubami.",
+      "🌍 Stromy ukladajú uhlík vo svojom dreve, listoch, koreňoch aj v pôde."
+    ];
+
+    const sortItems = [
+      { name: "Dub", type: "listnatý" },
+      { name: "Buk", type: "listnatý" },
+      { name: "Breza", type: "listnatý" },
+      { name: "Lipa", type: "listnatý" },
+      { name: "Smrek", type: "ihličnatý" },
+      { name: "Borovica", type: "ihličnatý" },
+      { name: "Jedľa", type: "ihličnatý" },
+      { name: "Smrekovec", type: "ihličnatý" }
+    ];
+
+    const quiz = [
+      { q: "Ktorý znak je typický pre väčšinu listnatých stromov?", options: ["Majú široké listy", "Majú iba šišky", "Nikdy nemenia farbu", "Majú ihlice po celý rok"], correct: 0 },
+      { q: "Ktorý strom je ihličnatý, ale na jeseň zhadzuje ihlice?", options: ["Dub", "Smrekovec", "Lipa", "Buk"], correct: 1 },
+      { q: "Ako sa volajú plody duba?", options: ["Bukvice", "Žalude", "Šišky", "Jahody"], correct: 1 },
+      { q: "Prečo sú ihlice výhodné v zime?", options: ["Majú veľkú plochu", "Strácajú menej vody", "Sú vždy mäkké", "Menia sa na kvety"], correct: 1 },
+      { q: "Ktorý strom má srdcovité listy a voňavé kvety?", options: ["Lipa", "Smrek", "Borovica", "Jedľa"], correct: 0 }
+    ];
+
+    function scrollToPart(id) {
+      document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    }
+
+    function showTree(key) {
+      const t = trees[key];
+      const box = document.getElementById("treeInfo");
+
+      box.innerHTML = `
+        <span class="badge">${t.type}</span>
+        <h3>${t.icon} ${t.name}</h3>
+        <img src="${t.image}" alt="${t.name}" class="tree-photo">
+        <p>${t.text}</p>
+        <p><strong>Zaujímavosť:</strong> ${t.fact}</p>
+      `;
+    }
+
+    function randomFact() {
+      const fact = facts[Math.floor(Math.random() * facts.length)];
+      document.getElementById("factBox").textContent = fact;
+    }
+
+    function buildSortGame() {
+      const box = document.getElementById("sortGame");
+      box.innerHTML = "";
+      sortItems.forEach(function(item, index) {
+        box.innerHTML += `
+          <div class="sort-card">
+            <strong>${item.name}</strong>
+            <select id="sort${index}">
+              <option value="">Vyber možnosť</option>
+              <option value="listnatý">listnatý</option>
+              <option value="ihličnatý">ihličnatý</option>
+            </select>
+          </div>
+        `;
+      });
+    }
+
+    function checkSorting() {
+      let score = 0;
+      sortItems.forEach(function(item, index) {
+        const answer = document.getElementById("sort" + index).value;
+        if (answer === item.type) score++;
+      });
+
+      const result = document.getElementById("sortResult");
+      if (score === sortItems.length) {
+        result.innerHTML = `<span class="ok">Výborne! Máš ${score}/${sortItems.length}.</span>`;
+      } else {
+        result.innerHTML = `<span class="bad">Máš ${score}/${sortItems.length}. Skús ešte raz.</span>`;
+      }
+    }
+
+    function buildQuiz() {
+      const form = document.getElementById("quizForm");
+      form.innerHTML = "";
+
+      quiz.forEach(function(item, index) {
+        let html = `<div class="quiz-question"><p>${index + 1}. ${item.q}</p>`;
+        item.options.forEach(function(option, optIndex) {
+          html += `
+            <label>
+              <input type="radio" name="q${index}" value="${optIndex}">
+              ${option}
+            </label>
+          `;
+        });
+        html += `<div id="fb${index}" class="feedback"></div></div>`;
+        form.innerHTML += html;
+      });
+    }
+
+    function checkQuiz() {
+      let score = 0;
+
+      quiz.forEach(function(item, index) {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const fb = document.getElementById("fb" + index);
+
+        if (!selected) {
+          fb.innerHTML = `<span class="bad">Nezodpovedané.</span>`;
+          return;
+        }
+
+        if (Number(selected.value) === item.correct) {
+          score++;
+          fb.innerHTML = `<span class="ok">Správne.</span>`;
+        } else {
+          fb.innerHTML = `<span class="bad">Nesprávne. Správna odpoveď: ${item.options[item.correct]}</span>`;
+        }
+      });
+
+      document.getElementById("resultBox").innerHTML = `<h3>Výsledok: ${score}/${quiz.length}</h3>`;
+    }
+
+    function resetQuiz() {
+      document.getElementById("quizForm").reset();
+      quiz.forEach(function(_, index) {
+        document.getElementById("fb" + index).innerHTML = "";
+      });
+      document.getElementById("resultBox").textContent = "Po vyplnení kvízu sa tu zobrazí výsledok.";
+    }
+
+    buildSortGame();
+    buildQuiz();
+  </script>
+</body>
+</html>
